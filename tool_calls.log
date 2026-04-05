@@ -1,0 +1,6 @@
+2026-04-05 13:16:26,048 - TOOL CALLED: get_vendor_relationships - vendor=OffshoreSupply Co depth=2
+2026-04-05 13:16:26,582 - Neo4j not available: Couldn't connect to localhost:7687 (resolved to ('[::1]:7687', '127.0.0.1:7687')):
+Failed to establish connection to ResolvedIPv6Address(('::1', 7687, 0, 0)) (reason [Errno 61] Connection refused)
+Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reason [Errno 61] Connection refused). Using in-memory graph.
+2026-04-05 13:21:33,494 - TOOL CALLED: get_vendor_relationships - vendor=OffshoreSupply C depth=2
+2026-04-05 13:21:54,188 - TOOL CALLED: get_vendor_relationships - vendor=OffshoreSupply C depth=2

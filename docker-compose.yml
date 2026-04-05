@@ -1,0 +1,65 @@
+version: "3.9"
+
+services:
+
+  # ── Financial MCP Server ──────────────────────────────────────────
+  mcp-server:
+    build: .
+    container_name: financial-mcp-server
+    stdin_open: true       # Required for MCP stdio transport
+    tty: true
+    volumes:
+      - ./data:/app/data   # Persist FAISS index and documents
+    environment:
+      - NEO4J_URI=bolt://neo4j:7687
+      - NEO4J_USER=neo4j
+      - NEO4J_PASSWORD=financialMCP123
+      - OLLAMA_HOST=http://ollama:11434
+    depends_on:
+      neo4j:
+        condition: service_healthy
+    networks:
+      - mcp-net
+
+  # ── Neo4j Community Edition (FREE graph database) ─────────────────
+  neo4j:
+    image: neo4j:5.18-community   # Community Edition = free
+    container_name: neo4j-financial
+    ports:
+      - "7474:7474"   # Neo4j browser UI
+      - "7687:7687"   # Bolt protocol
+    volumes:
+      - neo4j_data:/data
+      - neo4j_logs:/logs
+    environment:
+      - NEO4J_AUTH=neo4j/financialMCP123
+      - NEO4J_PLUGINS=["apoc"]   # APOC = free plugin for graph algorithms
+      - NEO4J_dbms_security_procedures_unrestricted=apoc.*
+    healthcheck:
+      test: ["CMD", "neo4j", "status"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    networks:
+      - mcp-net
+
+  # ── Ollama (FREE local LLM server) ────────────────────────────────
+  # NOTE: Comment this out if you're running Ollama directly on your machine
+  # ollama:
+  #   image: ollama/ollama:latest
+  #   container_name: ollama-financial
+  #   ports:
+  #     - "11434:11434"
+  #   volumes:
+  #     - ollama_models:/root/.ollama
+  #   networks:
+  #     - mcp-net
+
+volumes:
+  neo4j_data:
+  neo4j_logs:
+  # ollama_models:
+
+networks:
+  mcp-net:
+    driver: bridge

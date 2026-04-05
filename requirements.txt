@@ -1,0 +1,28 @@
+# ─── MCP Framework ────────────────────────────────────────────────
+mcp>=1.0.0                    # Anthropic MCP Python SDK (free, open source)
+
+# ─── RAG Pipeline ─────────────────────────────────────────────────
+sentence-transformers>=2.7.0  # Free local embeddings (no API key needed)
+faiss-cpu>=1.8.0              # Free vector store by Meta
+PyMuPDF>=1.24.0               # Free PDF text extraction (fitz)
+
+# ─── Anomaly Detection ────────────────────────────────────────────
+scikit-learn>=1.4.0           # Free ML (IsolationForest)
+lightgbm>=4.3.0               # Free gradient boosting
+pandas>=2.2.0                 # Free data processing
+numpy>=1.26.0                 # Free numerical computing
+
+# ─── Contract Analysis ────────────────────────────────────────────
+# Uses Ollama (local LLM - free) + regex fallback
+# No extra packages needed beyond above
+
+# ─── Vendor Knowledge Graph ───────────────────────────────────────
+neo4j>=5.18.0                 # Neo4j Community Edition driver (DB itself is free)
+networkx>=3.3.0               # Free graph library (fallback when Neo4j not running)
+
+# ─── Drift Monitoring ─────────────────────────────────────────────
+evidently>=0.4.30             # Free open-source drift monitoring
+scipy>=1.13.0                 # Free statistical tests (KS test fallback)
+
+# ─── Utilities ────────────────────────────────────────────────────
+python-dotenv>=1.0.0          # Environment variable management

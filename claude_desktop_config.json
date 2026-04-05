@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "financial-intelligence": {
+      "command": "python",
+      "args": ["/ABSOLUTE/PATH/TO/financial-mcp-server/server.py"],
+      "env": {
+        "PYTHONPATH": "/ABSOLUTE/PATH/TO/financial-mcp-server"
+      }
+    }
+  }
+}
