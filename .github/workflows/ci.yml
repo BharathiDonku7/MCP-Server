@@ -1,4 +1,4 @@
-name: CI - Financial MCP Server
+name: CI -  Financial MCP Server
 
 on:
   push:
